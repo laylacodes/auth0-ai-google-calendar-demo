@@ -1,53 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --background: 30 20% 97%;
+    --foreground: 20 15% 15%;
+    --muted: 30 15% 92%;
+    --muted-foreground: 20 10% 45%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --popover-foreground: 20 15% 15%;
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --card-foreground: 20 15% 15%;
+    --primary: 10 85% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 15% 92%;
+    --secondary-foreground: 20 15% 15%;
+    --accent: 10 85% 62%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 100% 50%;
     --destructive-foreground: 210 40% 98%;
-    --ring: 215 20.2% 65.1%;
-    --radius: 0.5rem;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: 224 71% 4%;
-      --foreground: 213 31% 91%;
-      --muted: 223 47% 11%;
-      --muted-foreground: 215.4 16.3% 56.9%;
-      --accent: 216 34% 17%;
-      --accent-foreground: 210 40% 98%;
-      --popover: 224 71% 4%;
-      --popover-foreground: 215 20.2% 65.1%;
-      --border: 216 34% 17%;
-      --input: 216 34% 17%;
-      --card: 224 71% 4%;
-      --card-foreground: 213 31% 91%;
-      --primary: 210 40% 98%;
-      --primary-foreground: 222.2 47.4% 1.2%;
-      --secondary: 222.2 47.4% 11.2%;
-      --secondary-foreground: 210 40% 98%;
-      --destructive: 0 63% 31%;
-      --destructive-foreground: 210 40% 98%;
-      --ring: 216 34% 17%;
-    }
+    --ring: 10 85% 62%;
+    --radius: 0.75rem;
   }
 }
 
@@ -56,91 +34,105 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply antialiased bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
   }
-
   p {
     margin: 8px 0;
   }
-
   code {
-    @apply dark:text-orange-400 text-orange-700;
+    font-family: 'DM Mono', monospace;
+    @apply text-[hsl(10,85%,55%)] text-sm;
   }
-
   li {
     padding: 4px;
   }
-
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
-
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-
   .chat-message-bubble a {
     text-decoration: underline;
   }
-
   .chat-message-bubble ol {
     list-style: decimal;
   }
-
-  .chat-message-bubble ul {
-    list-style: disc;
-  }
-
   .chat-message-bubble li {
     white-space: normal;
   }
-
   .chat-message-bubble pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-
   .chat-message-bubble blockquote {
-    border-left: 4px solid #474545;
+    border-left: 4px solid hsl(10, 85%, 62%);
     padding-left: 16px;
   }
-
   .chat-message-bubble hr {
-    border-top: 1px solid #474545;
+    border-top: 1px solid hsl(30, 15%, 88%);
   }
+  .chat-message-bubble h1 { font-size: x-large; font-weight: 600; }
+  .chat-message-bubble h2 { font-size: larger; font-weight: 600; }
+  .chat-message-bubble h3 { font-size: large; font-weight: 600; }
+  .chat-message-bubble h4 { font-size: medium; font-weight: 600; }
+  .chat-message-bubble h5 { font-size: small; font-weight: 600; }
+  .chat-message-bubble h6 { font-size: smaller; font-weight: 600; }
+  .chat-message-bubble del { text-decoration: line-through; }
+}
 
-  .chat-message-bubble h1 {
-    font-size: x-large;
-    font-weight: bold;
-  }
+/* Email styling */
+.chat-message-bubble ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0;
+}
 
-  .chat-message-bubble h2 {
-    font-size: larger;
-    font-weight: bold;
-  }
+.chat-message-bubble ul li {
+  list-style: none;
+  background: white;
+  border: 1px solid hsl(30, 15%, 90%);
+  border-left: 3px solid hsl(10, 85%, 62%);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
 
-  .chat-message-bubble h3 {
-    font-size: large;
-    font-weight: bold;
-  }
+/* Calendar event styling */
+.chat-message-bubble ul li {
+  list-style: none;
+  padding: 2px 0;
+  padding-left: 0;
+}
 
-  .chat-message-bubble h4 {
-    font-size: medium;
-    font-weight: bold;
-  }
+.chat-message-bubble ul li strong:first-child {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: hsl(20, 15%, 15%);
+}
 
-  .chat-message-bubble h5 {
-    font-size: small;
-    font-weight: bold;
-  }
+.chat-message-bubble ul {
+  padding-left: 0;
+  margin: 8px 0;
+}
 
-  .chat-message-bubble h6 {
-    font-size: smaller;
-    font-weight: bold;
-  }
+.chat-message-bubble ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0;
+}
 
-  .chat-message-bubble del {
-    text-decoration: line-through;
-  }
+.chat-message-bubble ol li {
+  list-style: none;
+  background: white;
+  border: 1px solid hsl(30, 15%, 90%);
+  border-left: 3px solid hsl(10, 85%, 62%);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
