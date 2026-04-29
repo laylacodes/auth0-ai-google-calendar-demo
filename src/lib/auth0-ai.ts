@@ -23,3 +23,8 @@ export const withGmailSearch = withAccessTokenForConnection(
   'google-oauth2',
   ['openid', 'https://www.googleapis.com/auth/gmail.readonly'],
 );
+
+export const withCalendarSearch = withAccessTokenForConnection(
+  'google-oauth2',
+  ['openid', 'https://www.googleapis.com/auth/calendar.readonly'],
+);
